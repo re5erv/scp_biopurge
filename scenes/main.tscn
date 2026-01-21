@@ -70,7 +70,7 @@ _data = {
 &"move2": SubResource("Animation_tipki")
 }
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sugp2"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_choun"]
 texture = ExtResource("2_0wfyh")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -230,7 +230,7 @@ texture = ExtResource("2_0wfyh")
 2:15/0 = 0
 3:15/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tefeu"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ya4ey"]
 texture = ExtResource("6_tefeu")
 0:0/0 = 0
 1:0/0 = 0
@@ -363,7 +363,7 @@ texture = ExtResource("6_tefeu")
 4:15/0 = 0
 5:15/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a8y0u"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eb6dy"]
 texture = ExtResource("10_trceg")
 0:0/0 = 0
 1:0/0 = 0
@@ -525,11 +525,11 @@ texture = ExtResource("10_trceg")
 
 [sub_resource type="TileSet" id="TileSet_jyhfs"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_sugp2")
-sources/1 = SubResource("TileSetAtlasSource_tefeu")
-sources/3 = SubResource("TileSetAtlasSource_a8y0u")
+sources/0 = SubResource("TileSetAtlasSource_choun")
+sources/1 = SubResource("TileSetAtlasSource_ya4ey")
+sources/3 = SubResource("TileSetAtlasSource_eb6dy")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o6xl0"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_trceg"]
 texture = ExtResource("6_tefeu")
 0:0/0 = 0
 1:0/0 = 0
@@ -663,7 +663,7 @@ texture = ExtResource("6_tefeu")
 5:15/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_tipki"]
-sources/0 = SubResource("TileSetAtlasSource_o6xl0")
+sources/0 = SubResource("TileSetAtlasSource_trceg")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o6xl0"]
 normal = Vector2(1, -7.947286e-08)
