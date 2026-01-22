@@ -1,7 +1,7 @@
-[gd_scene load_steps=25 format=3 uid="uid://dlmoqpqnc2r6v"]
+[gd_scene load_steps=26 format=3 uid="uid://dlmoqpqnc2r6v"]
 
 [ext_resource type="Script" uid="uid://dkkbrw3ulr5bp" path="res://scripts/player.gd" id="1_c08b3"]
-[ext_resource type="Texture2D" uid="uid://c8ggc130xq8nn" path="res://assets/sprites/knight2.png" id="2_dj65e"]
+[ext_resource type="Texture2D" uid="uid://bucsos4h81kyd" path="res://assets/sprites/knight2.png" id="2_dj65e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_17d6m"]
 atlas = ExtResource("2_dj65e")
@@ -78,6 +78,10 @@ region = Rect2(96, 64, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_7f0u4"]
 atlas = ExtResource("2_dj65e")
 region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tobko"]
+atlas = ExtResource("2_dj65e")
+region = Rect2(192, 64, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tuyoq"]
 animations = [{
@@ -176,6 +180,14 @@ animations = [{
 "loop": true,
 "name": &"run",
 "speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tobko")
+}],
+"loop": true,
+"name": &"shoot",
+"speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c08b3"]
@@ -193,9 +205,9 @@ script = ExtResource("1_c08b3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_tuyoq")
-animation = &"downidle"
+animation = &"shoot"
 autoplay = "idle"
-frame_progress = 0.48219046
+frame_progress = 0.6907285
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 light_mask = 2
@@ -212,3 +224,8 @@ shape = SubResource("CircleShape2D_agjl5")
 [node name="HeadRayCast2D" type="RayCast2D" parent="."]
 position = Vector2(1, -7)
 target_position = Vector2(0, -15)
+
+[node name="ShootRay" type="RayCast2D" parent="."]
+position = Vector2(1, -16)
+target_position = Vector2(100, 0)
+collision_mask = 2

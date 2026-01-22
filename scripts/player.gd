@@ -9,6 +9,31 @@ const JUMP_VELOCITY = -300.0
 var is_crouching = false
 
 func _physics_process(delta: float) -> void:
+	# СТРЕЛЬБА
+	if Input.is_action_just_pressed("shoot"):
+		print("--- ВЫСТРЕЛ ---")
+		print("RayCast есть? ", $ShootRay != null)
+		print("RayCast включен? ", $ShootRay.enabled if $ShootRay else "нет")
+		
+		if $ShootRay.is_colliding():
+			var hit = $ShootRay.get_collider()
+			print("Попал в: ", hit.name)
+			print("Родитель: ", hit.get_parent().name if hit.get_parent() else "нет")
+			print("Группы hit: ", hit.get_groups())
+			print("Группы родителя: ", hit.get_parent().get_groups() if hit.get_parent() else [])
+			
+			if hit.is_in_group("enemy"):
+				print("Удаляем hit")
+				hit.queue_free()
+			elif hit.get_parent() and hit.get_parent().is_in_group("enemy"):
+				print("Удаляем родителя")
+				hit.get_parent().queue_free()
+			else:
+				print("Не враг!")
+		else:
+			print("Промах!")
+			print("RayCast target: ", $ShootRay.target_position)
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -38,6 +63,10 @@ func _physics_process(delta: float) -> void:
 			animated_sprite.flip_h = false
 	else:
 		velocity.x = lerp(velocity.x, 0.0, 15.0 * delta)
+	
+	# ПОВОРОТ РЕЙКАСТА
+	if direction != 0:
+		$ShootRay.target_position.x = 150 if direction > 0 else -150
 
 	if is_on_floor():
 		if is_crouching:

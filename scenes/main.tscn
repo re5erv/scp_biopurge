@@ -770,7 +770,7 @@ rotation = -3.1415925
 shape = SubResource("WorldBoundaryShape2D_o6xl0")
 
 [node name="Player" parent="." instance=ExtResource("13_trceg")]
-position = Vector2(-58, 48)
+position = Vector2(-195, 43)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(0, -13.999998)
@@ -782,4 +782,4 @@ limit_smoothed = true
 position_smoothing_speed = 15.0
 
 [node name="Slime" parent="." instance=ExtResource("4_85g3d")]
-position = Vector2(-219, 36)
+position = Vector2(204, 36)
