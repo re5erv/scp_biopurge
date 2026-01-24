@@ -107,7 +107,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"death",
-"speed": 5.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -212,9 +212,9 @@ script = ExtResource("1_c08b3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_tuyoq")
-animation = &"shoot"
+animation = &"death"
 autoplay = "idle"
-frame_progress = 0.21339715
+frame_progress = 0.14814882
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 light_mask = 2

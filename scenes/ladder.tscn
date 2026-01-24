@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://b52imsbo2p67e"]
+
+[node name="Area2D" type="Area2D"]
