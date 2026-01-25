@@ -34,6 +34,8 @@ func die():
 	is_dead = true
 	direction = 0
 	
+	LevelManager.zombie_killed() 
+	
 	if killzone:
 		killzone.set_deferred("monitoring", false)  # ← отключаем детекцию
 		killzone.set_deferred("monitorable", false) # ← отключаем видимость для других

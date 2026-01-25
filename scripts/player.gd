@@ -18,10 +18,33 @@ var is_shooting = false
 var on_ladder = false
 var is_climbing = false
 
+# Сцена меню паузы
+var pause_menu_scene = preload("res://scenes/PauseMenu.tscn")
+
 func _ready():
 	add_to_group("player")
+	
+	# Ждем один кадр и создаем меню паузы
+	await get_tree().process_frame
+	create_pause_menu()
+
+func create_pause_menu():
+	# Проверяем, нет ли уже меню паузы в этой сцене
+	if get_parent().has_node("PauseMenu"):
+		print("Меню паузы уже есть в сцене")
+		return
+	
+	# Создаем новое меню для этой сцены
+	var pause_menu = pause_menu_scene.instantiate()
+	pause_menu.name = "PauseMenu"
+	get_parent().add_child(pause_menu)
+	print("Создано меню паузы")
 
 func _physics_process(delta: float) -> void:
+	# Если игра на паузе - ничего не делаем
+	if get_tree().paused:
+		return
+	
 	check_ladders()
 	handle_climbing()
 	handle_jump()
@@ -173,10 +196,28 @@ func handle_animations():
 			animated_sprite.play("jump")
 		collision_head.disabled = false
 
+var is_dead = false  # ← Добавь эту переменную
+
 func play_death():
+	if is_dead:  # ← Уже мертв?
+		return
+	
+	is_dead = true  # ← Отмечаем смерть
+	
 	death_sound.play()
 	animated_sprite.play("death")
 	set_physics_process(false)
+	
+	# Сбрасываем LevelManager
+	if LevelManager and LevelManager.has_method("reset_level"):
+		LevelManager.reset_level()
+	
+	# Ждем 2 секунды и рестартим
+	await get_tree().create_timer(2.0).timeout
+	
+	# Сбрасываем флаг смерти при рестарте
+	is_dead = false
+	get_tree().reload_current_scene()
 
 func create_muzzle_flash(shoot_right: bool):
 	shoot_sound.play()
@@ -188,3 +229,22 @@ func create_muzzle_flash(shoot_right: bool):
 		flash_l.visible = true
 		await get_tree().create_timer(0.1).timeout
 		flash_l.visible = false
+
+# Обработка паузы
+func _input(event):
+	if event.is_action_pressed("pause"):
+		# Ищем меню паузы в текущей сцене
+		var pause_menu = get_parent().get_node_or_null("PauseMenu")
+		
+		if pause_menu:
+			# Переключаем паузу
+			if get_tree().paused:
+				# Если уже на паузе - продолжаем
+				pause_menu.hide_pause()
+			else:
+				# Если не на паузе - ставим паузу
+				pause_menu.show_pause()
+		else:
+			# Если меню не найдено - создаем
+			print("Меню паузы не найдено, создаем...")
+			create_pause_menu()

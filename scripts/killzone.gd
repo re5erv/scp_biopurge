@@ -1,14 +1,7 @@
 extends Area2D
 
-@onready var timer: Timer = $Timer
-
-func _on_body_entered(_body: Node2D) -> void:
-	print("You died")
-	Engine.time_scale = 0.5
-	_body.play_death()
-	timer.start()
-	
-
-func _on_timer_timeout() -> void:
-	Engine.time_scale = 1
-	get_tree().reload_current_scene()
+func _on_body_entered(body: Node2D) -> void:
+	# Просто сообщаем игроку что он умер
+	if body.has_method("play_death"):
+		body.play_death()
+	# Больше ничего - игрок сам перезагрузит сцену
