@@ -198,6 +198,7 @@ func handle_animations():
 
 var is_dead = false  # ← Добавь эту переменную
 
+
 func play_death():
 	if is_dead:  # ← Уже мертв?
 		return
