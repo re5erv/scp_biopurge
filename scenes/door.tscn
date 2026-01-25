@@ -1,0 +1,125 @@
+[gd_scene load_steps=15 format=3 uid="uid://b23vfvvfbxnr5"]
+
+[ext_resource type="Texture2D" uid="uid://cfv4cobde15dc" path="res://assets/sprites/door.png" id="1_hpvv5"]
+[ext_resource type="Script" uid="uid://cjckn3na5io3r" path="res://scripts/door.gd" id="1_uvdjg"]
+[ext_resource type="Texture2D" uid="uid://dls2f7fdpwbw0" path="res://assets/sprites/hole.png" id="3_83dcw"]
+[ext_resource type="AudioStream" uid="uid://da3e0cqb53e06" path="res://assets/music/open.mp3" id="4_18pbm"]
+[ext_resource type="AudioStream" uid="uid://dq6q4nrjyyf0m" path="res://assets/music/close.mp3" id="5_q5w8r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdjg"]
+size = Vector2(16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t58dd"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ju5n0"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_la1wf"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83dcw"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgbum"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(32, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18pbm"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(16, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5w8r"]
+atlas = ExtResource("1_hpvv5")
+region = Rect2(0, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t58dd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t58dd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ju5n0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_la1wf")
+}],
+"loop": false,
+"name": &"close",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83dcw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgbum")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18pbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5w8r")
+}],
+"loop": false,
+"name": &"open",
+"speed": 8.0
+}]
+
+[node name="Door" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_uvdjg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_uvdjg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 4
+sprite_frames = SubResource("SpriteFrames_t58dd")
+animation = &"close"
+autoplay = "idle"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_uvdjg")
+
+[node name="BulletHole1" type="Sprite2D" parent="."]
+z_index = 4
+position = Vector2(1, -1.9999999)
+texture = ExtResource("3_83dcw")
+
+[node name="BulletHole2" type="Sprite2D" parent="."]
+z_index = 4
+position = Vector2(-1.9999995, -5)
+texture = ExtResource("3_83dcw")
+
+[node name="BulletHole3" type="Sprite2D" parent="."]
+z_index = 4
+position = Vector2(-2.0000002, -9.536743e-07)
+texture = ExtResource("3_83dcw")
+
+[node name="BulletHole4" type="Sprite2D" parent="."]
+z_index = 4
+position = Vector2(2.0000007, 0)
+texture = ExtResource("3_83dcw")
+
+[node name="OpenSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_18pbm")
+volume_db = -5.0
+
+[node name="CloseSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_q5w8r")
+volume_db = -5.0
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
