@@ -67,39 +67,53 @@ func handle_shoot():
 		create_muzzle_flash(shoot_right)
 		$ShootSound.play()
 
-		# Звук прострела двери (только если дверь спереди)
+		# Звук прострела двери (только если дверь спереди и на примерно той же высоте)
 		var doors = get_tree().get_nodes_in_group("door")
+		var player_facing = 1 if !animated_sprite.flip_h else -1
+		
+		var door_hit = false  # Флаг, чтобы знать, попали ли мы хоть в одну дверь
+		
 		for door in doors:
-			if global_position.distance_to(door.global_position) < 150:
-				# Проверяем направление (спереди ли дверь?)
+			var distance = global_position.distance_to(door.global_position)
+			if distance < 150:
+				# Проверяем направление по горизонтали
 				var door_direction = sign(door.global_position.x - global_position.x)
-				var player_facing = 1 if !animated_sprite.flip_h else -1
 				
+				# Проверяем разницу по высоте
+				var height_difference = abs(door.global_position.y - global_position.y)
+				var max_height_difference = 50
 				
-				if door_direction == player_facing:
-
-					var hole_shown = door.show_bullet_hole()
-					if hole_shown:  
-						await get_tree().create_timer(0.05).timeout
-						$DoorShootSound.play()
-					break
+				# Дверь должна быть спереди И примерно на той же высоте
+				if door_direction == player_facing and height_difference < max_height_difference:
+					# Пробуем показать отверстие от пули
+					if door.show_bullet_hole():  # Метод должен возвращать true, если отверстие было показано
+						door_hit = true
+						print("Попал в дверь!")
+					# НЕ прерываем цикл - проверяем все двери!
+		
+		# Если попали хоть в одну дверь, играем звук
+		if door_hit:
+			await get_tree().create_timer(0.05).timeout
+			$DoorShootSound.play()
 		
 		animated_sprite.play("shoot")
 		await get_tree().create_timer(0.2).timeout
 		is_shooting = false
 		
+		# То же самое для врагов - проверяем всех
 		var enemies = get_tree().get_nodes_in_group("enemy")
 		for enemy in enemies:
 			if global_position.distance_to(enemy.global_position) < 100:
 				var enemy_direction = sign(enemy.global_position.x - global_position.x)
-				var player_facing = 1 if !animated_sprite.flip_h else -1
+				var enemy_height_difference = abs(enemy.global_position.y - global_position.y)
+				var max_enemy_height_difference = 50
 				
-				if enemy_direction == player_facing:
+				if enemy_direction == player_facing and enemy_height_difference < max_enemy_height_difference:
 					if enemy.has_method("die"):
 						enemy.die()
 					else:
 						enemy.queue_free()
-					break
+					# Не прерываем - можно убить несколько врагов одним выстрелом!
 		
 		await get_tree().create_timer(0.8).timeout
 		can_shoot = true

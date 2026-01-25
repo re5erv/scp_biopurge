@@ -100,9 +100,9 @@ position = Vector2(7.5, -2.5)
 shape = SubResource("RectangleShape2D_0l8pv")
 
 [node name="RayCastRight" type="RayCast2D" parent="."]
-position = Vector2(0, 6)
+position = Vector2(0, -9)
 target_position = Vector2(6, 0)
 
 [node name="RayCastLeft" type="RayCast2D" parent="."]
-position = Vector2(0, 6)
+position = Vector2(-1, -9)
 target_position = Vector2(-6, 0)
