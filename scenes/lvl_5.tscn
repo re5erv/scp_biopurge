@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://54w2njf6m3te" path="res://assets/sprites/world_tileset3.png" id="3_dummj"]
 [ext_resource type="Texture2D" uid="uid://bucsos4h81kyd" path="res://assets/sprites/knight2.png" id="4_ml1p3"]
 [ext_resource type="PackedScene" uid="uid://dlmoqpqnc2r6v" path="res://scenes/player2.tscn" id="5_qnu8e"]
-[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="5_theay"]
+[ext_resource type="PackedScene" uid="uid://b23vfvvfbxnr5" path="res://scenes/door.tscn" id="5_theay"]
 [ext_resource type="PackedScene" uid="uid://du4w4c1njfnsn" path="res://scenes/killzone.tscn" id="6_lcwyy"]
 [ext_resource type="PackedScene" uid="uid://chko40wf33k3p" path="res://scenes/slime.tscn" id="7_66ldu"]
 
