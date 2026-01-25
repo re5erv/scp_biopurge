@@ -1,8 +1,9 @@
-[gd_scene load_steps=13 format=3 uid="uid://chko40wf33k3p"]
+[gd_scene load_steps=14 format=3 uid="uid://chko40wf33k3p"]
 
 [ext_resource type="Script" uid="uid://bt1jt8oynia34" path="res://scripts/slime.gd" id="1_n6pvg"]
 [ext_resource type="Texture2D" uid="uid://dman1iis8mrku" path="res://assets/sprites/slime_green.png" id="1_p2gj0"]
 [ext_resource type="PackedScene" uid="uid://du4w4c1njfnsn" path="res://scenes/killzone.tscn" id="2_n6pvg"]
+[ext_resource type="AudioStream" uid="uid://srnnbgap71p5" path="res://assets/music/zombiscream.mp3" id="4_pjw23"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fd6lc"]
 atlas = ExtResource("1_p2gj0")
@@ -106,3 +107,6 @@ target_position = Vector2(6, 0)
 [node name="RayCastLeft" type="RayCast2D" parent="."]
 position = Vector2(-1, -9)
 target_position = Vector2(-6, 0)
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_pjw23")

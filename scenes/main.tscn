@@ -1,10 +1,11 @@
-[gd_scene load_steps=14 format=4 uid="uid://dfjvewlmlyu3i"]
+[gd_scene load_steps=15 format=4 uid="uid://dfjvewlmlyu3i"]
 
 [ext_resource type="Script" uid="uid://cq3ad6wnjkm3t" path="res://scenes/game_manager.gd" id="1_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://chko40wf33k3p" path="res://scenes/slime.tscn" id="4_85g3d"]
 [ext_resource type="PackedScene" uid="uid://du4w4c1njfnsn" path="res://scenes/killzone.tscn" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://b23vfvvfbxnr5" path="res://scenes/door.tscn" id="5_tipki"]
 [ext_resource type="PackedScene" uid="uid://b52imsbo2p67e" path="res://scenes/ladder.tscn" id="7_o6xl0"]
+[ext_resource type="AudioStream" uid="uid://dcojrppgtediv" path="res://assets/music/3tri.mp3" id="8_tipki"]
 [ext_resource type="Texture2D" uid="uid://54w2njf6m3te" path="res://assets/sprites/world_tileset3.png" id="10_trceg"]
 [ext_resource type="PackedScene" uid="uid://dlmoqpqnc2r6v" path="res://scenes/player2.tscn" id="13_trceg"]
 
@@ -489,3 +490,8 @@ position = Vector2(414, 8)
 
 [node name="Ladder6" parent="Laders" instance=ExtResource("7_o6xl0")]
 position = Vector2(414, -8)
+
+[node name="3Tri" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_tipki")
+autoplay = true
+parameters/looping = true

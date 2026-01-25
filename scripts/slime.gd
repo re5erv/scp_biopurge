@@ -8,6 +8,7 @@ var is_dead = false
 @onready var ray_cast_left = $RayCastLeft
 @onready var animated_sprite = $AnimatedSprite2D
 @onready var killzone = $Killzone
+@onready var death_sound = $DeathSound
 
 func _ready():
 	add_to_group("enemy")
@@ -38,6 +39,7 @@ func die():
 		killzone.set_deferred("monitorable", false) # ← отключаем видимость для других
 	
 	if animated_sprite:
+		death_sound.play()
 		animated_sprite.play("death")
 	
 	#await get_tree().create_timer(5.0).timeout

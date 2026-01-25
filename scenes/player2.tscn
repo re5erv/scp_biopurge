@@ -1,9 +1,10 @@
-[gd_scene load_steps=30 format=3 uid="uid://dlmoqpqnc2r6v"]
+[gd_scene load_steps=31 format=3 uid="uid://dlmoqpqnc2r6v"]
 
 [ext_resource type="Script" uid="uid://dkkbrw3ulr5bp" path="res://scripts/player.gd" id="1_c08b3"]
 [ext_resource type="Texture2D" uid="uid://bucsos4h81kyd" path="res://assets/sprites/knight2.png" id="2_dj65e"]
 [ext_resource type="Texture2D" uid="uid://bapxe1fkpfb5c" path="res://assets/sprites/bullet.png" id="3_agjl5"]
 [ext_resource type="AudioStream" uid="uid://drwcnd4i1a1pl" path="res://assets/music/loud-pistol-shot.ogg" id="4_dj65e"]
+[ext_resource type="AudioStream" uid="uid://ctwmm70v6d57d" path="res://assets/music/scream.mp3" id="5_gmtae"]
 [ext_resource type="AudioStream" uid="uid://c73c76cqieysc" path="res://assets/music/the-eerie-clang-of-a-closing-metal-door.mp3" id="5_hb4is"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mprcl"]
@@ -278,6 +279,9 @@ texture = ExtResource("3_agjl5")
 
 [node name="ShootSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_dj65e")
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_gmtae")
 
 [node name="DoorShootSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_hb4is")

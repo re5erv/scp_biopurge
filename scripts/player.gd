@@ -10,6 +10,7 @@ const CLIMB_SPEED = 100.0
 @onready var shoot_sound = $ShootSound
 @onready var flash_l = $FlashL
 @onready var flash_r = $FlashR
+@onready var death_sound = $DeathSound
 
 var is_crouching = false
 var can_shoot = true
@@ -75,7 +76,7 @@ func handle_shoot():
 		
 		for door in doors:
 			var distance = global_position.distance_to(door.global_position)
-			if distance < 150:
+			if distance < 100:
 				# Проверяем направление по горизонтали
 				var door_direction = sign(door.global_position.x - global_position.x)
 				
@@ -115,7 +116,7 @@ func handle_shoot():
 						enemy.queue_free()
 					# Не прерываем - можно убить несколько врагов одним выстрелом!
 		
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(0.3).timeout
 		can_shoot = true
 
 func handle_movement(delta):
@@ -146,7 +147,7 @@ func handle_movement(delta):
 		velocity.x = lerp(velocity.x, 0.0, 15.0 * delta)
 	
 	if direction != 0 and not is_climbing:
-		$ShootRay.target_position.x = 150 if direction > 0 else -150
+		$ShootRay.target_position.x = 100 if direction > 0 else -100
 
 func handle_animations():
 	if is_climbing:
@@ -173,6 +174,7 @@ func handle_animations():
 		collision_head.disabled = false
 
 func play_death():
+	death_sound.play()
 	animated_sprite.play("death")
 	set_physics_process(false)
 
