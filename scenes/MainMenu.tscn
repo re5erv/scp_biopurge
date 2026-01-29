@@ -1,11 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://de21nokvppgmy"]
+[gd_scene format=3 uid="uid://de21nokvppgmy"]
 
-[ext_resource type="Script" uid="uid://lc7tx2sfdt2j" path="res://scripts/main_menu.gd" id="1_2wh52"]
-[ext_resource type="FontFile" uid="uid://yx4cnvw06gv4" path="res://assets/fonts/PixelOperator8.ttf" id="1_yqorp"]
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2wh52"]
 [ext_resource type="Texture2D" uid="uid://dkof26tqmgr8h" path="res://assets/sprites/MTF_Beta-7_During_Investigation_of_SCP-008.jpg" id="2_0ykhv"]
 [ext_resource type="AudioStream" uid="uid://df72njxwlrww4" path="res://assets/music/4chetir.mp3" id="4_ow34m"]
 
-[node name="Control" type="Control"]
+[node name="Control" type="Control" unique_id=1435854175]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,7 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2wh52")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=778889546]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_0ykhv")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1413370256]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,36 +30,33 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1490139436]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1321161458]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=796872438]
 layout_mode = 2
 text = "Главное меню"
 horizontal_alignment = 1
 
-[node name="Play" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Play" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=357910347]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_yqorp")
 text = "Играть"
 
-[node name="Coins" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Coins" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1690082845]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_yqorp")
 disabled = true
 text = "Получить монеты
 "
 
-[node name="Developers" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+[node name="Developers" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=781684323]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_yqorp")
 text = "Создатели
 "
 
-[node name="4Chetir" type="AudioStreamPlayer" parent="."]
+[node name="4Chetir" type="AudioStreamPlayer" parent="." unique_id=1810419572]
 stream = ExtResource("4_ow34m")
 autoplay = true
 parameters/looping = true

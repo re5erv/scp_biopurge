@@ -25,7 +25,7 @@ func _ready():
 			button.pressed.connect(_on_level_button_pressed.bind(i - 1))
 
 func _on_back_pressed():
-	get_tree().change_scene_to_file("res://Scenes/MainMenu.tscn")
+	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
 
 func _on_level_button_pressed(level_index: int):
 	# Проверяем, что индекс в пределах массива
