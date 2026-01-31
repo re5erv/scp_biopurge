@@ -2,8 +2,8 @@ extends Node
 
 var levels = {
 	"main": 5,
-	"level1": 26,
-	"level2": 4,
+	"level1": 21,
+	"level2": 20,
 	"level3": 6,
 	"level4": 4,
 	"level5": 3,

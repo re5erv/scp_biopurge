@@ -105,7 +105,7 @@ func handle_shoot():
 				
 				# Проверяем разницу по высоте
 				var height_difference = abs(door.global_position.y - global_position.y)
-				var max_height_difference = 50
+				var max_height_difference = 20
 				
 				# Дверь должна быть спереди И примерно на той же высоте
 				if door_direction == player_facing and height_difference < max_height_difference:
@@ -130,7 +130,7 @@ func handle_shoot():
 			if global_position.distance_to(enemy.global_position) < 100:
 				var enemy_direction = sign(enemy.global_position.x - global_position.x)
 				var enemy_height_difference = abs(enemy.global_position.y - global_position.y)
-				var max_enemy_height_difference = 50
+				var max_enemy_height_difference = 10
 				
 				if enemy_direction == player_facing and enemy_height_difference < max_enemy_height_difference:
 					if enemy.has_method("die"):
