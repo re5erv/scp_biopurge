@@ -24,23 +24,43 @@ func show_pause():
 	print("Показываем меню паузы")
 	control_node.show()
 	get_tree().paused = true
+	
+	# Уведомляем LevelManager
+	var level_manager = get_node("/root/LevelManager")
+	if level_manager and level_manager.has_method("open_pause_menu"):
+		level_manager.open_pause_menu()
 
 func hide_pause():
 	print("Скрываем меню паузы")
 	control_node.hide()
 	get_tree().paused = false
-
+	
+	# Уведомляем LevelManager
+	var level_manager = get_node("/root/LevelManager")
+	if level_manager and level_manager.has_method("close_pause_menu"):
+		level_manager.close_pause_menu()
+	
 func _on_resume_pressed():
 	print("Нажата кнопка Продолжить")
 	hide_pause()
 
 func _on_main_menu_pressed():
 	print("Нажата кнопка Главное меню")
-	# Сначала скрываем меню и снимаем паузу
+	
+	# 1. Скрываем меню и снимаем паузу
 	hide_pause()
-	# Потом переходим
+	
+	# 2. УДАЛЯЕМ мобильные кнопки через LevelManager
+	var level_manager = get_node_or_null("/root/LevelManager")
+	if level_manager:
+		if level_manager.mobile_controls:
+			level_manager.mobile_controls.queue_free()
+			level_manager.mobile_controls = null
+			print("Мобильные кнопки удалены")
+	
+	# 3. Переходим в меню
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
-
+	
 # Этот метод тоже должен работать на паузе
 func _input(event):
 	if control_node.visible and event.is_action_pressed("pause"):
