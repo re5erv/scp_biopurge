@@ -1,8 +1,9 @@
 extends Node2D
 
-const SPEED = 60
+const SPEED = 30
 var direction = 1
-var is_dead = false
+var hits_needed = 5 
+var current_hits = 0
 
 @onready var ray_cast_right = $RayCastRight
 @onready var ray_cast_left = $RayCastLeft
@@ -15,8 +16,8 @@ func _ready():
 	killzone.add_to_group("enemy")
 
 func _process(_delta: float) -> void:
-	if is_dead:
-		return
+	if current_hits >= hits_needed:
+		return  # Уже мёртв
 	
 	if ray_cast_right.is_colliding():
 		direction = -1
@@ -28,21 +29,25 @@ func _process(_delta: float) -> void:
 	position.x += direction * SPEED * _delta
 
 func die():
-	if is_dead:
+	current_hits += 1
+	if current_hits < hits_needed:
+		
+		#animated_sprite.play("hit")
+		death_sound.play()
+		
+		print(current_hits)
+		print("нада:", hits_needed)
 		return
-	
-	is_dead = true
-	direction = 0
-	
-	LevelManager.zombie_killed() 
-	
-	if killzone:
-		killzone.set_deferred("monitoring", false)  # ← отключаем детекцию
-		killzone.set_deferred("monitorable", false) # ← отключаем видимость для других
-	
-	if animated_sprite:
+	# Второй удар - смерть
+	if current_hits == hits_needed:
+		current_hits += 1
+		direction = 0
+		LevelManager.zombie_killed()
+		print("ало вроде килзону удаляю наверное")
+		if killzone:
+			killzone.queue_free()
+			print("удаляю килзону")
+		
 		death_sound.play()
 		animated_sprite.play("death")
-	
-	#await get_tree().create_timer(5.0).timeout
-	#queue_free()
+		return

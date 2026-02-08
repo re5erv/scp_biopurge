@@ -22,6 +22,8 @@ boot_splash/show_image=false
 [autoload]
 
 LevelManager="*res://scripts/levelmanager.gd"
+YandexSDK="*uid://bb34tlxonls8d"
+Languagemanager="*uid://c0o6woii14b1"
 
 [display]
 
@@ -31,6 +33,18 @@ window/stretch/mode="viewport"
 [editor]
 
 movie_writer/movie_file="C:/Users/PAEGg/Documents/GODOT Videos/movie.avi"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot-yandex-games-sdk/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://addons/": "yellow",
+"res://scripts/": "purple",
+"res://translations/": "green"
+}
 
 [input]
 
@@ -74,6 +88,10 @@ pause={
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://translations/en.po", "res://translations/ru.po")
 
 [rendering]
 

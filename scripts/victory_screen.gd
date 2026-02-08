@@ -13,7 +13,7 @@ func _ready():
 		total = 1
 	
 	# Показываем правильный текст
-	count_label.text = "Убито зомби: " + str(killed) + " из " + str(total)
+	count_label.text = "Убито SCP: " + str(killed) + " из " + str(total)
 	
 	# Настраиваем кнопку
 	menu_button.pressed.connect(_on_menu_pressed)

@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://54w2njf6m3te" path="res://assets/sprites/world_tileset3.png" id="1_u8ilr"]
 [ext_resource type="PackedScene" uid="uid://dlmoqpqnc2r6v" path="res://scenes/player2.tscn" id="2_6a3rq"]
 [ext_resource type="AudioStream" uid="uid://cponve3wwc2h4" path="res://assets/music/lvl1.mp3" id="3_u8ilr"]
-[ext_resource type="PackedScene" uid="uid://chko40wf33k3p" path="res://scenes/slime.tscn" id="3_vuq28"]
+[ext_resource type="PackedScene" uid="uid://chko40wf33k3p" path="res://scenes/scp008.tscn" id="3_vuq28"]
 [ext_resource type="PackedScene" uid="uid://b52imsbo2p67e" path="res://scenes/ladder.tscn" id="5_oymhu"]
 [ext_resource type="PackedScene" uid="uid://b23vfvvfbxnr5" path="res://scenes/door.tscn" id="6_eukc1"]
 

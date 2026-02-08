@@ -1,6 +1,6 @@
-[gd_scene load_steps=14 format=3 uid="uid://chko40wf33k3p"]
+[gd_scene format=3 uid="uid://chko40wf33k3p"]
 
-[ext_resource type="Script" uid="uid://bt1jt8oynia34" path="res://scripts/slime.gd" id="1_n6pvg"]
+[ext_resource type="Script" uid="uid://bt1jt8oynia34" path="res://scripts/scp008.gd" id="1_n6pvg"]
 [ext_resource type="Texture2D" uid="uid://dman1iis8mrku" path="res://assets/sprites/slime_green.png" id="1_p2gj0"]
 [ext_resource type="PackedScene" uid="uid://du4w4c1njfnsn" path="res://scenes/killzone.tscn" id="2_n6pvg"]
 [ext_resource type="AudioStream" uid="uid://srnnbgap71p5" path="res://assets/music/zombiscream.mp3" id="4_pjw23"]
@@ -82,10 +82,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0l8pv"]
 size = Vector2(11, 25)
 
-[node name="Slime" type="Node2D"]
+[node name="SCP008" type="Node2D" unique_id=468344272]
 script = ExtResource("1_n6pvg")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=859720923]
 z_index = 4
 sprite_frames = SubResource("SpriteFrames_v5wyi")
 animation = &"death"
@@ -93,20 +93,23 @@ autoplay = "default"
 frame = 6
 frame_progress = 1.0
 
-[node name="Killzone" parent="." instance=ExtResource("2_n6pvg")]
+[node name="Killzone" parent="." unique_id=1787588137 instance=ExtResource("2_n6pvg")]
 position = Vector2(-8, 0)
+collision_layer = 2
+collision_mask = 13
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1550537208]
 position = Vector2(7.5, -2.5)
 shape = SubResource("RectangleShape2D_0l8pv")
 
-[node name="RayCastRight" type="RayCast2D" parent="."]
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1209863347]
 position = Vector2(0, -9)
 target_position = Vector2(6, 0)
 
-[node name="RayCastLeft" type="RayCast2D" parent="."]
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=425571242]
 position = Vector2(-1, -9)
 target_position = Vector2(-6, 0)
 
-[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=2057804970]
 stream = ExtResource("4_pjw23")
+max_distance = 100.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://b23vfvvfbxnr5"]
+[gd_scene format=3 uid="uid://b23vfvvfbxnr5"]
 
 [ext_resource type="Texture2D" uid="uid://cfv4cobde15dc" path="res://assets/sprites/door.png" id="1_hpvv5"]
 [ext_resource type="Script" uid="uid://cjckn3na5io3r" path="res://scripts/door.gd" id="1_uvdjg"]
@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://dq6q4nrjyyf0m" path="res://assets/music/close.mp3" id="5_q5w8r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uvdjg"]
-size = Vector2(16, 32)
+size = Vector2(15.142792, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t58dd"]
 atlas = ExtResource("1_hpvv5")
@@ -76,14 +76,15 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="Door" type="Area2D"]
+[node name="Door" type="Area2D" unique_id=755576526]
+z_index = 7
 collision_mask = 2
 script = ExtResource("1_uvdjg")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=415764248]
 shape = SubResource("RectangleShape2D_uvdjg")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=413292446]
 z_index = 4
 sprite_frames = SubResource("SpriteFrames_t58dd")
 animation = &"close"
@@ -91,36 +92,38 @@ autoplay = "idle"
 frame = 2
 frame_progress = 1.0
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=57951071]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1976135230]
+position = Vector2(-4.7683716e-07, 0)
+scale = Vector2(1.0400031, 1)
 shape = SubResource("RectangleShape2D_uvdjg")
 
-[node name="BulletHole1" type="Sprite2D" parent="."]
+[node name="BulletHole1" type="Sprite2D" parent="." unique_id=1973349912]
 z_index = 4
 position = Vector2(1, -1.9999999)
 texture = ExtResource("3_83dcw")
 
-[node name="BulletHole2" type="Sprite2D" parent="."]
+[node name="BulletHole2" type="Sprite2D" parent="." unique_id=2109578072]
 z_index = 4
 position = Vector2(-1.9999995, -5)
 texture = ExtResource("3_83dcw")
 
-[node name="BulletHole3" type="Sprite2D" parent="."]
+[node name="BulletHole3" type="Sprite2D" parent="." unique_id=1600146736]
 z_index = 4
 position = Vector2(-2.0000002, -9.536743e-07)
 texture = ExtResource("3_83dcw")
 
-[node name="BulletHole4" type="Sprite2D" parent="."]
+[node name="BulletHole4" type="Sprite2D" parent="." unique_id=370827865]
 z_index = 4
 position = Vector2(2.0000007, 0)
 texture = ExtResource("3_83dcw")
 
-[node name="OpenSound" type="AudioStreamPlayer" parent="."]
+[node name="OpenSound" type="AudioStreamPlayer" parent="." unique_id=973667634]
 stream = ExtResource("4_18pbm")
 volume_db = -5.0
 
-[node name="CloseSound" type="AudioStreamPlayer" parent="."]
+[node name="CloseSound" type="AudioStreamPlayer" parent="." unique_id=1862080317]
 stream = ExtResource("5_q5w8r")
 volume_db = -5.0
 

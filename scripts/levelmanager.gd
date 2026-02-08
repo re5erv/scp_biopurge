@@ -5,9 +5,9 @@ var levels = {
 	"main": 5,
 	"level1": 21,
 	"level2": 20,
-	"level3": 18,
-	"level4": 3,
-	"level5": 2,
+	"level3": 19,
+	"level4": 10,
+	"level5": 14,
 }
 
 var current_level = ""
@@ -24,6 +24,9 @@ enum GameState { MENU, PLAYING, PAUSED, VICTORY }
 var current_state = GameState.MENU
 
 func _ready():
+	YandexSDK.init_game()
+	YandexSDK.show_interstitial_ad()
+	YandexSDK.lang
 	print("LevelManager готов")
 
 # ===== УПРАВЛЕНИЕ СОСТОЯНИЕМ И КНОПКАМИ =====

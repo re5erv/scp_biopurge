@@ -1,0 +1,46 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "main_menu"
+msgstr "Главное меню"
+
+msgid "play"
+msgstr "Играть"
+
+msgid "devels"
+msgstr "Разработчики"
+
+msgid "levels"
+msgstr "Уровни"
+
+msgid "guide"
+msgstr "Обучение"
+
+msgid "to_menu"
+msgstr "В Главное меню"
+
+msgid "by"
+msgstr "Игра была создана:"
+
+msgid "reserv"
+msgstr "Reserv: главный разработчик, менеджер, рекрутинг, обучение, бэкэнд разработка, \n звуки, текстуры, фронтэнд разработка."
+
+msgid "figure"
+msgstr "Figure: текстуры, моделирование уровней, фронтэнд разработка, главный \n графический дизайнер, главный тестировщик."
+
+msgid "pause"
+msgstr "ПАУЗА"
+
+msgid "continue"
+msgstr "ПРОДОЛЖИТЬ"
+
+msgid "lvl_over"
+msgstr "УРОВЕНЬ ПРОЙДЕН!"
+
+msgid "sector"
+msgstr "Вы зачистили этот сектор!"
+
+msgid "scp_kill"
+msgstr "SCP убито:"

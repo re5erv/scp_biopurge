@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://de21nokvppgmy"]
 
-[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2wh52"]
+[ext_resource type="Script" uid="uid://lc7tx2sfdt2j" path="res://scripts/main_menu.gd" id="1_2wh52"]
 [ext_resource type="Texture2D" uid="uid://dkof26tqmgr8h" path="res://assets/sprites/MTF_Beta-7_During_Investigation_of_SCP-008.jpg" id="2_0ykhv"]
 [ext_resource type="AudioStream" uid="uid://df72njxwlrww4" path="res://assets/music/4chetir.mp3" id="4_ow34m"]
 
@@ -38,23 +38,16 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=796872438]
 layout_mode = 2
-text = "Главное меню"
+text = "main_menu"
 horizontal_alignment = 1
 
 [node name="Play" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=357910347]
 layout_mode = 2
-text = "Играть"
+text = "play"
 
-[node name="Coins" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1690082845]
+[node name="Developers" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=432448932]
 layout_mode = 2
-disabled = true
-text = "Получить монеты
-"
-
-[node name="Developers" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=781684323]
-layout_mode = 2
-text = "Создатели
-"
+text = "devels"
 
 [node name="4Chetir" type="AudioStreamPlayer" parent="." unique_id=1810419572]
 stream = ExtResource("4_ow34m")

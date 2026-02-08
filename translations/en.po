@@ -1,0 +1,46 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "main_menu"
+msgstr "Main menu"
+
+msgid "play"
+msgstr "Play"
+
+msgid "devels"
+msgstr "Developers"
+
+msgid "levels"
+msgstr "Levels"
+
+msgid "guide"
+msgstr "Guide"
+
+msgid "to_menu"
+msgstr "To the Main menu"
+
+msgid "by"
+msgstr "The game was created by:"
+
+msgid "reserv"
+msgstr "Reserv: lead developer, manager, recruitment, training, backend development,\n sounds, textures, frontend development."
+
+msgid "figure"
+msgstr "Figure: textures, level modeling, frontend development, chief \n graphic designer, chief tester"
+
+msgid "pause"
+msgstr "PAUSE"
+
+msgid "continue"
+msgstr "CONTINUE"
+
+msgid "lvl_over"
+msgstr "THE LEVEL IS OVER!"
+
+msgid "sector"
+msgstr "You've cleared this sector!"
+
+msgid "scp_kill"
+msgstr "SCP have been killed:"

@@ -37,19 +37,17 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=515384677]
 layout_mode = 2
-text = "Игру создали:"
+text = "by"
 horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=495641337]
 layout_mode = 2
-text = "Reserv: главный разработчик, менеджер, рекрутинг, обучение, бэкэнд разработка,
-звуки, текстуры, фронтэнд разработка."
+text = "reserv"
 
 [node name="Label3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1314673661]
 layout_mode = 2
-text = "Figure: текстуры, моделирование уровней, фронтэнд разработка, главный 
-графический дизайнер, главный тестировщик"
+text = "figure"
 
 [node name="Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1046694455]
 layout_mode = 2
-text = "В Главное меню"
+text = "to_menu"

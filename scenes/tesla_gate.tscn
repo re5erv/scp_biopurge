@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://uk1y5seqwn5w"]
+
+[ext_resource type="Texture2D" uid="uid://c387etl6x5uih" path="res://assets/sprites/tesla.png" id="1_08ivf"]
+[ext_resource type="Script" uid="uid://dc1kqv83o7my4" path="res://scripts/tesla_gate.gd" id="1_rpj7i"]
+[ext_resource type="PackedScene" uid="uid://du4w4c1njfnsn" path="res://scenes/killzone.tscn" id="2_rpj7i"]
+[ext_resource type="AudioStream" uid="uid://fwsvelpk1v6o" path="res://assets/music/jg-032316-sfx-electricity.mp3" id="4_aod2n"]
+[ext_resource type="Script" uid="uid://qrfeyleujy5l" path="res://scripts/killforgate.gd" id="4_fibpr"]
+[ext_resource type="AudioStream" uid="uid://cokw5m353v3rh" path="res://assets/music/Shock.ogg" id="5_fibpr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wpdi7"]
+size = Vector2(24, 48)
+
+[node name="TeslaGate" type="Node2D" unique_id=1609215863]
+light_mask = 3
+visibility_layer = 4
+z_index = 8
+script = ExtResource("1_rpj7i")
+
+[node name="Gate" type="Sprite2D" parent="." unique_id=1495789710]
+texture = ExtResource("1_08ivf")
+region_enabled = true
+region_rect = Rect2(28, 0, 4, 48)
+
+[node name="Light" type="Sprite2D" parent="." unique_id=391119062]
+position = Vector2(-14, 0)
+texture = ExtResource("1_08ivf")
+region_enabled = true
+region_rect = Rect2(4, 4, 24, 40)
+
+[node name="Ground" type="AudioStreamPlayer2D" parent="." unique_id=1059688257]
+stream = ExtResource("4_aod2n")
+autoplay = true
+max_distance = 69.0
+
+[node name="Shock" type="AudioStreamPlayer2D" parent="." unique_id=1472901588]
+stream = ExtResource("5_fibpr")
+max_distance = 83.0
+
+[node name="Killzone" parent="." unique_id=576331310 instance=ExtResource("2_rpj7i")]
+light_mask = 0
+visibility_layer = 0
+z_index = 7
+position = Vector2(-14, 0)
+collision_layer = 4
+script = ExtResource("4_fibpr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=793384708]
+shape = SubResource("RectangleShape2D_wpdi7")

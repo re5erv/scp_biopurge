@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6fdq3jv76nfd"]
 
-[ext_resource type="Script" path="res://scripts/pause.gd" id="1_f1d2v"]
+[ext_resource type="Script" uid="uid://crrt4t0jcd3qo" path="res://scripts/pause.gd" id="1_f1d2v"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=631655495]
 script = ExtResource("1_f1d2v")
@@ -38,13 +38,13 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="Control/CenterContainer/PanelContainer/VBoxContainer" unique_id=520267639]
 layout_mode = 2
-text = "ПАУЗА"
+text = "pause"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="Control/CenterContainer/PanelContainer/VBoxContainer" unique_id=2126500581]
 layout_mode = 2
-text = "ПРОДОЛЖИТЬ"
+text = "continue"
 
 [node name="Button2" type="Button" parent="Control/CenterContainer/PanelContainer/VBoxContainer" unique_id=477135622]
 layout_mode = 2
-text = "ГЛАВНОЕ МЕНЮ"
+text = "to_menu"

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b52imsbo2p67e" path="res://scenes/ladder.tscn" id="4_3ykuj"]
 [ext_resource type="PackedScene" uid="uid://dlmoqpqnc2r6v" path="res://scenes/player2.tscn" id="5_e3uxt"]
 [ext_resource type="PackedScene" uid="uid://du4w4c1njfnsn" path="res://scenes/killzone.tscn" id="6_ghoj8"]
-[ext_resource type="PackedScene" uid="uid://chko40wf33k3p" path="res://scenes/slime.tscn" id="7_6y0h7"]
+[ext_resource type="PackedScene" uid="uid://chko40wf33k3p" path="res://scenes/scp008.tscn" id="7_6y0h7"]
 [ext_resource type="AudioStream" uid="uid://hxsqnfu8046q" path="res://assets/music/lvl2.mp3" id="8_7o323"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v64py"]

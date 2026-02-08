@@ -130,13 +130,12 @@ func handle_shoot():
 			if global_position.distance_to(enemy.global_position) < 100:
 				var enemy_direction = sign(enemy.global_position.x - global_position.x)
 				var enemy_height_difference = abs(enemy.global_position.y - global_position.y)
-				var max_enemy_height_difference = 10
+				var max_enemy_height_difference = 40
 				
 				if enemy_direction == player_facing and enemy_height_difference < max_enemy_height_difference:
 					if enemy.has_method("die"):
 						enemy.die()
-					else:
-						enemy.queue_free()
+				
 					# Не прерываем - можно убить несколько врагов одним выстрелом!
 		
 		await get_tree().create_timer(0.3).timeout

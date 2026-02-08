@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cbfako1a5q361"]
 
-[ext_resource type="Script" path="res://scripts/levels_menu.gd" id="1_o1k3n"]
+[ext_resource type="Script" uid="uid://1fdjo1asd1bn" path="res://scripts/levels_menu.gd" id="1_o1k3n"]
 [ext_resource type="Texture2D" uid="uid://dkof26tqmgr8h" path="res://assets/sprites/MTF_Beta-7_During_Investigation_of_SCP-008.jpg" id="1_odwr1"]
 
 [node name="Control" type="Control" unique_id=2045446958]
@@ -37,19 +37,16 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=918581665]
 layout_mode = 2
-text = "Уровни"
+text = "levels"
 horizontal_alignment = 1
 
-[node name="Pre" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1876297342]
+[node name="Pre" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=229969927]
 layout_mode = 2
-theme_override_font_sizes/font_size = 17
-text = "Обучение
-"
+text = "guide"
 
 [node name="l1" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=238350791]
 layout_mode = 2
-text = "1
-"
+text = "1"
 
 [node name="l2" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=54962428]
 layout_mode = 2
@@ -73,4 +70,4 @@ text = "5
 
 [node name="MainMenu" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2027241203]
 layout_mode = 2
-text = "В Главное меню"
+text = "to_menu"

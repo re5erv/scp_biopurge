@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://dlmoqpqnc2r6v"]
+[gd_scene format=3 uid="uid://dlmoqpqnc2r6v"]
 
 [ext_resource type="Script" uid="uid://dkkbrw3ulr5bp" path="res://scripts/player.gd" id="1_c08b3"]
 [ext_resource type="Texture2D" uid="uid://bucsos4h81kyd" path="res://assets/sprites/knight2.png" id="2_dj65e"]
@@ -231,12 +231,13 @@ height = 14.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_agjl5"]
 radius = 5.0
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=422001431]
 z_index = 6
-collision_layer = 2
+collision_layer = 8
+collision_mask = 7
 script = ExtResource("1_c08b3")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=648468549]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_tuyoq")
 animation = &"death"
@@ -244,45 +245,45 @@ autoplay = "idle"
 frame = 8
 frame_progress = 1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=530468572]
 light_mask = 2
 visibility_layer = 2
 position = Vector2(1, -7)
 shape = SubResource("CapsuleShape2D_c08b3")
 
-[node name="CollisionHead" type="CollisionShape2D" parent="."]
+[node name="CollisionHead" type="CollisionShape2D" parent="." unique_id=140169519]
 light_mask = 2
 visibility_layer = 2
 position = Vector2(1, -18)
 shape = SubResource("CircleShape2D_agjl5")
 
-[node name="HeadRayCast2D" type="RayCast2D" parent="."]
+[node name="HeadRayCast2D" type="RayCast2D" parent="." unique_id=1247134532]
 position = Vector2(1, -7)
 target_position = Vector2(0, -15)
 
-[node name="ShootRay" type="RayCast2D" parent="."]
+[node name="ShootRay" type="RayCast2D" parent="." unique_id=1103106146]
 position = Vector2(1, -16)
 target_position = Vector2(100, 0)
 collision_mask = 2
 
-[node name="FlashR" type="Sprite2D" parent="."]
+[node name="FlashR" type="Sprite2D" parent="." unique_id=1412931688]
 visible = false
 position = Vector2(10.5, -16.5)
 scale = Vector2(1.5000007, 3)
 texture = ExtResource("3_agjl5")
 
-[node name="FlashL" type="Sprite2D" parent="."]
+[node name="FlashL" type="Sprite2D" parent="." unique_id=758725781]
 visible = false
 position = Vector2(-10.5, -16.5)
 scale = Vector2(1.5000007, 3)
 texture = ExtResource("3_agjl5")
 
-[node name="ShootSound" type="AudioStreamPlayer2D" parent="."]
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="." unique_id=253138982]
 stream = ExtResource("4_dj65e")
 
-[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=1117509405]
 stream = ExtResource("5_gmtae")
 
-[node name="DoorShootSound" type="AudioStreamPlayer2D" parent="."]
+[node name="DoorShootSound" type="AudioStreamPlayer2D" parent="." unique_id=1718864562]
 stream = ExtResource("5_hb4is")
 volume_db = -11.886
