@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/lvl5.mp3-347855a03a677b263967e7e69645f1e2.mp3
 
 [params]
 
-loop=false
-loop_offset=0
-bpm=0
+loop=true
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

@@ -4,12 +4,13 @@ extends Control
 
 # Массив с данными об уровнях: [имя_уровня, путь_к_сцене]
 var levels = [
-	["main", "res://scenes/main.tscn"],          # Обучение (Pre)
-	["level1", "res://scenes/lvl_1.tscn"],       # Уровень 1
-	["level2", "res://scenes/lvl_2.tscn"],       # Уровень 2
-	["level3", "res://scenes/lvl_3.tscn"],       # Уровень 3
-	["level4", "res://scenes/lvl_4.tscn"],       # Уровень 4
-	["level5", "res://scenes/lvl_5.tscn"]        # Уровень 5
+	["main", "res://scenes/main.tscn"],       
+	["level1", "res://scenes/lvl_1.tscn"],      
+	["level2", "res://scenes/lvl_2.tscn"],       
+	["level3", "res://scenes/lvl_3.tscn"],       
+	["level4", "res://scenes/lvl_4.tscn"],       
+	["level5", "res://scenes/lvl_5.tscn"],        
+	["bonus", "res://scenes/lvl_bonus.tscn"]       
 ]
 
 func _ready():

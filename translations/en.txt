@@ -9,7 +9,7 @@ msgstr "Main menu"
 msgid "play"
 msgstr "Play"
 
-msgid "devs"
+msgid "devels"
 msgstr "Developers"
 
 msgid "levels"
@@ -25,12 +25,10 @@ msgid "by"
 msgstr "The game was created by:"
 
 msgid "reserv"
-msgstr "Reserv: lead developer, manager, recruitment, training, backend development,
-sounds, textures, frontend development."
+msgstr "Reserv: lead developer, manager, recruitment, training, backend development,\n sounds, textures, frontend development."
 
 msgid "figure"
-msgstr "Figure: textures, level modeling, frontend development, chief 
-graphic designer, chief tester"
+msgstr "Figure: textures, level modeling, frontend development, chief \n graphic designer, chief tester"
 
 msgid "pause"
 msgstr "PAUSE"
@@ -46,3 +44,6 @@ msgstr "You've cleared this sector!"
 
 msgid "scp_kill"
 msgstr "SCP have been killed:"
+
+msgid "bonus"
+msgstr "Bonus"

@@ -44,3 +44,6 @@ msgstr "You've cleared this sector!"
 
 msgid "scp_kill"
 msgstr "SCP have been killed:"
+
+msgid "bonus"
+msgstr "Bonus"
