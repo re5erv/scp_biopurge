@@ -5,7 +5,7 @@ var levels = {
 	"main": 5,
 	"level1": 21,
 	"level2": 20,
-	"level3": 19,
+	"level3": 18,
 	"level4": 10,
 	"level5": 14,
 	"bonus": 46,
